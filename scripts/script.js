@@ -43,10 +43,41 @@ class Progress {
 
     }
 
-    update(value) {
-        const offset = this.circumference * (1 - value / 100)
-        this.fill.setAttribute('stroke-dashoffset', offset)
-        this.label.textContent = value + '%'
+    clamp(v) {
+        return Math.max(0, Math.min(100, v))
+    }
+
+
+    update() {
+        const v = this.clamp(this.state.value)
+        this.label.textContent = v + '%'
+        this.fill.setAttribute('stroke-dashoffset', this.circumference * (1 - v / 100))
+
+        this.svg.classList.toggle('is-animated', this.state.animated)
+        this.wrapper.classList.toggle('is-hidden', this.state.hidden)
+
+        this.svg.setAttribute('aria-valuenow', v)
+        this.svg.setAttribute('aria-valuemin', '0')
+        this.svg.setAttribute('aria-valuenow', '100')
+
+    }
+
+    setValue(v) {
+        this.state.value = this.clamp(v)
+        this.update()
+        return this
+    }
+
+    setAnimated(flag) {
+        this.state.animated = !!flag
+        this.update()
+        return this
+    }
+
+    setHidden(flag) {
+        this.state.hidden = !!flag
+        this.update()
+        return this
     }
 
 }
