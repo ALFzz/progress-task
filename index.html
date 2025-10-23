@@ -1,12 +1,40 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" />
     <title>Progress Task</title>
     <link rel="stylesheet" href="styles/main.css">
 </head>
 <body>
-    <h1>Hello world</h1>
-    <script src="scripts/script.js"></script>
+<div class="container">
+    <div class="card">
+        <h1>Progress</h1>
+        <div class="demo-layout">
+            <div class="progress-container">
+                <div id="progress-root" class="progress-wrapper card"></div>
+            </div>
+
+            <div class="controls-container controls-panel">
+                <div class="control-row">
+                    <label for="valueInput">Value</label>
+                    <input id="valueInput" class="control-input" type="number" min="0" max="100" value="60" />
+                </div>
+
+                <div class="control-row">
+                    <label for="animateCheckbox">Animate</label>
+                    <input type="checkbox" id="animateCheckbox" class="control-toggle-checkbox" />
+                </div>
+
+                <div class="control-row">
+                    <label for="hideCheckbox">Hide</label>
+                    <input type="checkbox" id="hideCheckbox" class="control-toggle-checkbox" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="scripts/script.js"></script>
+
 </body>
 </html>
