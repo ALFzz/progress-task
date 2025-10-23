@@ -84,7 +84,6 @@ class Progress {
 
 window.Progress = Progress;
 
-const root = document.getElementById('progress-root')
-const progress = new Progress(root, { value: 10 })
+
 
 
