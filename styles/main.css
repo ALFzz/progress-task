@@ -1,0 +1,185 @@
+:root {
+    --bg-color: #eef6fb;
+    --card-color: #ffffff;
+    --accent-color: #066bff;
+    --muted-color: #e6eef7;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    font-family: Inter, Roboto, Arial, sans-serif;
+    background: var(--bg-color);
+}
+
+
+.container {
+    max-width: 1100px;
+    margin: 28px auto;
+    padding: 22px;
+}
+
+.card {
+    background: var(--card-color);
+    border-radius: 10px;
+    padding: 18px;
+    box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.6);
+}
+
+
+h1 {
+    font-size: 24px;
+    margin: 4px 0 12px;
+}
+
+
+
+.demo-layout {
+    display: flex;
+    flex-direction: row;
+    gap: 18px;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.controls-container,
+.progress-container {
+    flex: 1;
+}
+
+.controls-panel {
+    max-width: 260px;
+}
+
+@media (max-width: 720px) {
+    .demo-layout {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    .controls-panel {
+        max-width: 100%;
+    }
+}
+
+
+.progress-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 36px;
+}
+
+.progress-canvas {
+    width: 220px;
+    height: 220px;
+    display: grid;
+    place-items: center;
+}
+
+.is-hidden {
+    display: none;
+}
+
+svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+svg.is-animated {
+    animation: rotate-cw 2.8s linear infinite;
+}
+
+@keyframes rotate-cw {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.progress-ring-bg {
+    stroke: var(--muted-color);
+    stroke-width: 18;
+    fill: none;
+}
+
+.progress-ring-fill {
+    stroke: var(--accent-color);
+    stroke-width: 18;
+    fill: none;
+    stroke-linecap: round;
+}
+
+.progress-label {
+    position: relative;
+    font-weight: 600;
+    font-size: 18px;
+}
+
+
+.control-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.control-row label {
+    flex: 0 0 80px;
+}
+
+.control-input {
+    width: 72px;
+    padding: 8px;
+    border-radius: 18px;
+    border: 1px solid #1112;
+    background: #fff;
+    text-align: center;
+}
+
+
+.control-toggle-checkbox {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    width: 46px;
+    height: 28px;
+    background: var(--muted-color);
+    border-radius: 999px;
+    position: relative;
+    cursor: pointer;
+    outline: none;
+    transition: background 0.2s;
+}
+
+.control-toggle-checkbox::before {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 22px;
+    height: 22px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 1px 2px rgba(11, 18, 32, 0.12);
+    transition: transform 0.2s;
+}
+
+.control-toggle-checkbox:checked {
+    background: linear-gradient(180deg, var(--accent-color), #0258d6);
+}
+
+.control-toggle-checkbox:checked::before {
+    transform: translateX(18px);
+}
+
+
+
+
+.control-input:focus,
+.control-toggle-checkbox:focus {
+    outline: 3px solid rgba(6,107,255,0.14);
+}
