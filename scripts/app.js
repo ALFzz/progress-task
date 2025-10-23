@@ -5,8 +5,11 @@ const valueInput = document.getElementById('valueInput')
 const animateCheckbox = document.getElementById('animateCheckbox')
 const hideCheckbox = document.getElementById('hideCheckbox')
 
-valueInput.addEventListener('change', () => {
-    progress.setValue(Number(valueInput.value))
+valueInput.addEventListener('input', () => {
+    let value = Number(valueInput.value);
+    value = progress.clamp(value);
+    progress.setValue(value);
+    valueInput.value = value;
 })
 
 animateCheckbox.addEventListener('change', () => {
