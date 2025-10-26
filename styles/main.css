@@ -82,7 +82,7 @@ h1 {
 }
 
 .is-hidden {
-    display: none;
+    visibility: hidden;
 }
 
 svg {
